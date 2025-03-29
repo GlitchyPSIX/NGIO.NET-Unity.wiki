@@ -86,6 +86,11 @@ NGIONet.Engine.Comms.SkipLogin();
 
 # Medals
 
+"Preload Medals" must be enabled in the NGIO.NET settings if you wish to use anything related to Medals.
+
+![image](https://github.com/user-attachments/assets/cfc4e7a6-d153-45d9-b666-ec1555de28c1)
+
+
 To unlock medals, you first get them:
 
 ```cs
@@ -108,6 +113,11 @@ void onMedalUnlocked(Medal medal) {
 ``onMedalUnlocked`` is an optional callback function you can provide to execute something when getting the medal is successful. The function must accept a Medal as first argument.
 
 # Scoreboards
+
+"Preload Scoreboards" must be enabled in the NGIO.NET settings if you wish to use anything related to Scoreboards.
+
+![image](https://github.com/user-attachments/assets/417abd9c-0fea-4c8c-9d2d-39131ca3857a)
+
 
 Much like Medals, you first get it:
 
