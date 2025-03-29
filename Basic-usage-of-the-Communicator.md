@@ -1,0 +1,153 @@
+The Communicator is the way you interface with Newgrounds when using NGIO.NET.
+the Tank Engine object exposes itself as a singleton and creates a Unity Coroutine based Communicator on ``Awake()``.
+
+As per Quickstart, remember to place the Tank Engine script somewhere so it actually loads in the singleton.
+
+# Initializing
+
+Before doing anything with the Communicator, you must initialize it:
+
+```cs
+NGIONet.Engine.Comms.Initialize()
+```
+
+You may now monitor the status of the Communicator. Access the status of the Communicator at anytime by doing:
+
+```cs
+NGIONet.Engine.Comms.ConnectionStatus
+```
+
+or subscribe to this event:
+
+```cs
+NGIONet.Engine.Comms.ConnectionStatusChange
+```
+
+ConnectionStatus is an ``enum``. Possible values for the Connection Status:
+
+| Value | Description |
+|-----|-----|
+| Uninitialized | The Communicator hasn't been initialized.|
+| ServerUnreachable | Newgrounds can't be reached, possibly because the servers are gone (_**oh nyo!**_) or the game has no Internet connectivity (most likely) |
+| Initialized | Communicator just initialized and is asking NG for info about the game and its environment. |
+| LocalVersionChecked | Communicator just finished checking the version of the game and is now about to preload data. |
+| LoginRequired | Login is required by the player. Use ``NGIONet.Engine.Comms.LogIn()`` to open a Browser window with the NG Passport URL, or ``NGIONet.Engine.Comms.SkipLogin()`` to play without login. |
+| LoginFailed | Login failed for any reason. |
+| LoginCancelled | Login was cancelled by the player. |
+| LoginSuccessful | Login was successful and the Communicator will now proceed to preload items. |
+| PreloadingItems | Items have been preloaded successfully and the Communicator is almost ready. |
+| Ready | The Communicator is ready to rock. |
+| ServerUnavailable | Newgrounds reported being unavailable. This usually means maintenance on their part. |
+| UserLoggedOut | The user session ended willingfully or because the session expired. |
+
+To keep telling Newgrounds that the game is alive (prevents the session from expiring), start the heartbeat:
+
+```cs
+NGIONet.Engine.Comms.StartHeartbeat();
+```
+
+This method by default pings Newgrounds every 10 real-time seconds. It has an optional parameter which is the amount of seconds to wait until the next ping.
+
+# Logging in
+
+When status is ``LoginRequired``, prompt the user to log in with Newgrounds Passport by opening the link in a browser window, using:
+
+```cs
+NGIONet.Engine.Comms.LogIn();
+```
+
+When this is done, consider showing a "Logging in..." screen to the user. You can track whether this method was called by checking
+
+```cs
+NGIONet.Engine.Comms.LoginPageOpen;
+```
+
+When the Login page is open, the Heartbeat does not send Gateway Pings, but sends Session Checks instead. Because of this, you should accelerate the heartbeat to make the session checking more responsive, using:
+
+```cs
+NGIONet.Engine.Comms.SetHeartbeatSpeed(3);
+```
+
+which will make the heartbeats happen every 3 seconds.
+
+**Don't forget to change the Heartbeat back to a longer time like 10 seconds when the Connection Status is Ready to prevent sending too many requests to Newgrounds!**
+
+You should also provide the player the option to cancel their login, so the button to cancel the login should call:
+
+```cs
+NGIONet.Engine.Comms.CancelLogin();
+```
+
+Or, if the player does not wish to use Newgrounds at all, use:
+
+```cs
+NGIONet.Engine.Comms.SkipLogin();
+```
+
+# Medals
+
+To unlock medals, you first get them:
+
+```cs
+Medal medalToGet = NGIONet.Engine.Comms.GetMedal(medalID);
+```
+
+where ``medalID`` is your Medal ID as shown in your Newgrounds Project settings (API Tools → Medals).
+
+After you get them, tell the Communicator to unlock it:
+
+```cs
+NGIONet.Engine.Comms.UnlockMedal(medalToGet, onMedalUnlocked)
+
+void onMedalUnlocked(Medal medal) {
+    // Do anything you want with the Medal here that you haven't told the Tank Engine to do when a medal is collected
+    // It's very likely you won't be using this often.
+}
+
+```
+``onMedalUnlocked`` is an optional callback function you can provide to execute something when getting the medal is successful. The function must accept a Medal as first argument.
+
+# Scoreboards
+
+Much like Medals, you first get it:
+
+```cs
+ScoreBoard scoreboardToGet = NGIONet.Engine.Comms.GetScoreboard(scoreboardID);
+```
+
+where ``scoreboardID`` is your Scoreboard ID as shown in your Newgrounds Project settings (API Tools → Scoreboards).
+
+After that you can post a score to it:
+
+```cs
+NGIONet.Engine.Comms.PostScore(scoreboardToGet, amount, tag, onScorePosted);
+
+void onScorePosted(Score? score) {
+    // Do anything you want with the Score here.
+    // NOTE: Score.User will be null here.
+}
+```
+
+where ``amount`` is the score amount as an **integer** (see Scoreboards in Project Settings for more info) and ``tag`` is an optional string tag you can use to filter scores later.
+
+or you can also get scores for this scoreboard:
+
+```cs
+NGIONet.Engine.Comms.GetScoreboardScores(scoreboardToGet, responseCallback: onScoreboardScoresReceived);
+
+void onScoreboardScoresReceived(ScoreBoardGetScoresResponse response) {
+    // You will be receiving a Response that contains all the relevant information about the requested scores.
+    // use response.Scores here to access an array of Score.
+    // By default, it will return the latest 10 scores from the day.
+}
+```
+
+The ``GetScoreboardScores`` method accepts several arguments that are optional:
+
+- ``period`` (`ScoreBoardPeriod`) - the time period of which to get scores for (default: Day)
+- ``limit`` (`int`) - how many scores to fetch, used for pagination (default: 10)
+- ``skip`` (`int`) - how many scores to skip before fetching, used for pagination (default: 0)
+- ``social`` (`bool`) - whether to show scores only for the logged-in user and their friends (default: ``false``)
+- ``filterTag`` (`string`) - string tag to filter scores by (default: ``null``)
+
+``responseCallback`` is the last argument, and it's the callback used to do things with the received scoreboard data.
