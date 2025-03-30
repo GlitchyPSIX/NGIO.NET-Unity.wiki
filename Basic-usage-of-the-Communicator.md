@@ -195,7 +195,7 @@ void onSaveDataReceived(string data) {
 
 To save to a data slot, you can use:
 ```cs
-NGIONet.Engine.Comms.SetSaveSlot(saveSlotToGet, data, responseCallback)
+NGIONet.Engine.Comms.SetSaveSlot(saveSlotToGet, data, onSaveDataSaved)
 
 void onSaveDataSaved(SaveSlot? slot) {
     // You will be hopefully receiving a SaveSlot which is the Save Slot you just saved to.
