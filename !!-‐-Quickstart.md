@@ -24,4 +24,6 @@ Monitor the Communicator's status through ``NGIONet.Engine.Comms.ConnectionStatu
 
 You can unpack the Medal toast prefab in the assets folder or the Tank Engine prefab and tweak it to your own desires. The Medal script in the root GameObject is the important part, as it is the target of an event in the Tank Engine (fired when a medal is unlocked).
 
+## Begin using the library
+
 Start using the library by checking [Basic usage of the Communicator](https://github.com/GlitchyPSIX/NGIO.NET-Unity/wiki/Basic-usage-of-the-Communicator).
