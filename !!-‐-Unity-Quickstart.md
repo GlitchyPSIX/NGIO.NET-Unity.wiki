@@ -16,6 +16,8 @@ The lone prefab you see outside any of these folders is a prefab that contains t
 
 ![T. Engine Prefab Unpacking](https://github.com/user-attachments/assets/3860a47a-5d4d-4f47-bd9d-b2edbf17eb89)
 
+Know that this prefab is a Package prefab and editing it in the Prefab view will cause errors as it is an Immutable Prefab.
+
 At runtime, once you know everything is ready, you may initialize the Communicator by calling ``NGIONet.Engine.Comms.Initialize()`` from any script.
 
 Monitor the Communicator's status through ``NGIONet.Engine.Comms.ConnectionStatus``.
