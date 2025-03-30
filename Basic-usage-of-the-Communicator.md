@@ -50,6 +50,8 @@ This method by default pings Newgrounds every 10 real-time seconds. It has an op
 
 # Logging in
 
+If the game is hosted in Newgrounds, the library will get the Session ID automatically from the data Newgrounds gives it, so logging in manually is not required and all the user-centric features can be used right away. Outside of Newgrounds however (another site, standalone Desktop/Mobile build), you will need to log in manually. You can tell whether you need to login by checking the Connection Status.
+
 When status is ``LoginRequired``, prompt the user to log in with Newgrounds Passport by opening the link in a browser window, using:
 
 ```cs
@@ -83,6 +85,12 @@ Or, if the player does not wish to use Newgrounds at all, use:
 ```cs
 NGIONet.Engine.Comms.SkipLogin();
 ```
+
+You can always check if there's a user logged in by checking 
+```cs
+NGIONet.Engine.Comms.HasUser;
+```
+in case you don't want to execute some actions if there's no user logged in. Only recommended to do this once the Connection Status is Ready.
 
 # Medals
 
@@ -161,6 +169,64 @@ The ``GetScoreboardScores`` method accepts several arguments that are optional:
 - ``filterTag`` (`string`) - string tag to filter scores by (default: ``null``)
 
 ``responseCallback`` is the last argument, and it's the callback used to do things with the received scoreboard data.
+
+# Cloud Saves
+
+Cloud Saves are always preloaded when using NGIO.NET, so you can access them right away.
+
+Much like Medals and Scoreboards, you must first get them:
+
+```cs
+SaveSlot saveSlotToGet = NGIONet.Engine.Comms.GetSaveSlot(saveSlotID);
+```
+
+where ``saveSlotID`` is the ID of your Cloud Save slot. Usually, they're numbered incrementally.
+
+You can already access the surface info of the Save Slot by checking the properties within the [SaveSlot struct](https://github.com/GlitchyPSIX/NGIO.NET/wiki/newgroundsiodotnet.datamodels.saveslot).
+
+One of the properties in the struct is an URL parameter. You can use this URL to get the data from the save slot, or use the helper method:
+```cs
+NGIONet.Engine.Comms.GetSaveSlotData(saveSlotToGet, onSaveDataReceived);
+
+void onSaveDataReceived(string data) {
+    // You will be receiving a string which is the full contents of your save data slot.
+}
+```
+
+To save to a data slot, you can use:
+```cs
+NGIONet.Engine.Comms.SetSaveSlot(saveSlotToGet, data, responseCallback)
+
+void onSaveDataSaved(SaveSlot? slot) {
+    // You will be hopefully receiving a SaveSlot which is the Save Slot you just saved to.
+}
+```
+
+where ``data`` is a string containing the data you want to save.
+
+Keep in mind all data saved to a Cloud Save is a string, so if you have anything binary consider turning it into something like Base-64.
+
+# Events
+
+Logging an event is simple. Just use:
+
+```cs
+NGIONet.Engine.Comms.LogEvent(eventId);
+```
+
+where ``eventId`` is the name of the event you want to log.
+
+NGIO.NET allows you to log a View event when it is initialized (Newgrounds.IO .NET Settings → Log view on NGIO.NET Init).
+
+# Referrals
+
+This is also simple:
+
+```cs
+NGIONet.Engine.Comms.LoadReferral(referralId, logStat);
+```
+
+where ``referralId`` is the ID of your referral as defined in your Events & Referrals settings in your API Tools, and ``logStat`` is a boolean dictating whether to log an event for this referral load.
 
 ----------------------
 
