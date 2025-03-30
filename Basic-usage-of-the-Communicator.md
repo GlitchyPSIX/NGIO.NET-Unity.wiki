@@ -161,3 +161,7 @@ The ``GetScoreboardScores`` method accepts several arguments that are optional:
 - ``filterTag`` (`string`) - string tag to filter scores by (default: ``null``)
 
 ``responseCallback`` is the last argument, and it's the callback used to do things with the received scoreboard data.
+
+----------------------
+
+Want to go even lower-level? Check out [Advanced use of the Communicator](https://github.com/GlitchyPSIX/NGIO.NET-Unity/wiki/Advanced-use-of-the-Communicator).
