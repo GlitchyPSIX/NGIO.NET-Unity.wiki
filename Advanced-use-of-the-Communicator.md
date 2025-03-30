@@ -1,4 +1,4 @@
-If you feel limited by the friendly methods of the basic Communicator methods and are used to tinerking with the Newgrounds.IO API, you may opt to execute components manually.
+If you feel limited by the friendly methods of the basic Communicator methods (normally you shouldn't, I think. I believe I made it free enough) and are used to tinerking with the Newgrounds.IO API, you may opt to execute components manually.
 
 This gives you full control over your requests and your responses, and if you REALLY know what you're doing you can even use any new functionality that is not yet in the core NGIO.NET library!
 
