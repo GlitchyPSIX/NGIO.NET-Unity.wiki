@@ -14,6 +14,8 @@ The Unity Coroutine Communicator has two methods to send custom requests: ``Send
 SendRequest(INgioComponentRequest[] components, Action<NgioServerResponse> callback, Session? forcedSession = null)
 ```
 
+SendRequest uses the GameObject "vessel" to execute a Coroutine to handle the web request, while SendRequestCoroutine is a coroutine you can execute directly on another GameObject if you so wish.
+
 That first argument (Components array) is indeed an array of Components, you create them using the ``new`` operator. They're all type-safe, so you can decide to create them with any parameters you see fit guiding yourself by [the Newgrounds.IO documentation](https://www.newgrounds.io/help/components/) on them. You can find a list of all the components NGIO.NET has properly defined on its own [API Reference](https://github.com/GlitchyPSIX/NGIO.NET/wiki/!-%E2%80%90-API-Reference-Index) (look for the Request namespaces).
 
 The callback function provided to ``callback`` will call when the server executes the components and gets back to you with or without an error. You can see its API reference [here](https://github.com/GlitchyPSIX/NGIO.NET/wiki/newgroundsiodotnet.ngioserverresponse). The thing you may be looking for, however, is the Results array. There all component Responses will be present for each of your component requests. The responses are also documented in the API Reference.
