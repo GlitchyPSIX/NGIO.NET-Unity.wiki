@@ -2,7 +2,7 @@ If you feel limited by the friendly methods of the basic Communicator methods an
 
 This gives you full control over your requests and your responses, and if you REALLY know what you're doing you can even use any new functionality that is not yet in the core NGIO.NET library!
 
-Do note that some of the friendly features anbd safeguards of the package may not be available to you when executing components directly, although many should still be OK.
+Do note that some of the friendly features and safeguards of the package may not be available to you when executing components directly, although many should still be OK.
 
 To use this, you must access the Communicator the same way you'd do it when using the friendly, safeguarded methods: ``NGIONet.Engine.Comms``
 
