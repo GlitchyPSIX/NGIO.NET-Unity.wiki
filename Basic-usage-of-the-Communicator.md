@@ -60,7 +60,7 @@ NGIONet.Engine.Comms.StartHeartbeat();
 
 This method by default pings Newgrounds every 10 real-time seconds. It has an optional parameter which is the amount of seconds to wait until the next ping.
 
-The Heartbeat **MUST **be running if you want NGIO to properly notice when login outside of Newgrounds happens. You can put this call right after Initialize.
+The Heartbeat **MUST** be running if you want NGIO to properly notice when login outside of Newgrounds happens. You can put this call right after Initialize.
 
 # Logging in
 
