@@ -60,6 +60,8 @@ NGIONet.Engine.Comms.StartHeartbeat();
 
 This method by default pings Newgrounds every 10 real-time seconds. It has an optional parameter which is the amount of seconds to wait until the next ping.
 
+The Heartbeat **MUST **be running if you want NGIO to properly notice when login outside of Newgrounds happens. You can put this call right after Initialize.
+
 # Logging in
 
 If the game is hosted in Newgrounds, the library will get the Session ID automatically from the data Newgrounds gives it, so logging in manually is not required and all the user-centric features can be used right away. Outside of Newgrounds however (another site, standalone Desktop/Mobile build), you will need to log in manually. You can tell whether you need to login by checking the Connection Status.
