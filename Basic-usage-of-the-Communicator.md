@@ -11,7 +11,11 @@ Before doing anything with the Communicator, you must initialize it:
 NGIONet.Engine.Comms.Initialize()
 ```
 
-You may now monitor the status of the Communicator. Access the status of the Communicator at anytime by doing:
+Initialization takes a moment. It is not instant, so you need to monitor when the Communicator is ready.
+
+You will not be able to properly use the library if it's not ready (except for when Login is required, seen below).
+
+You may monitor the status of the Communicator. Access the status of the Communicator at anytime by doing:
 
 ```cs
 NGIONet.Engine.Comms.ConnectionStatus
@@ -39,6 +43,14 @@ ConnectionStatus is an ``enum``. Possible values for the Connection Status:
 | Ready | The Communicator is ready to rock. |
 | ServerUnavailable | Newgrounds reported being unavailable. This usually means maintenance on their part. |
 | UserLoggedOut | The user session ended willingfully or because the session expired. |
+
+You can also subscribe to the following event:
+
+```cs
+NGIONet.Engine.Comms.Ready
+```
+
+to have special handling only for when NGIO.NET is fully ready.
 
 To keep telling Newgrounds that the game is alive (prevents the session from expiring), start the heartbeat:
 
