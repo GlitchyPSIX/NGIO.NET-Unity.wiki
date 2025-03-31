@@ -1,0 +1,3 @@
+This page contains issues encountered by users when using the library that require a small bit of effort to fix, and aren't bugs of the library but are quirks of Unity or similar.
+
+- [TS: Preloading doesn't work, "Attempting to call method [method] for which no ahead of time (AOT) code was generated" error in Devtools](https://github.com/GlitchyPSIX/NGIO.NET-Unity/wiki/TS:-Preloading-doesn't-work,-Attempting-to-call-method-%5Bmethod%5D-for-which-no-ahead-of-time-(AOT)-code-was-generated)
