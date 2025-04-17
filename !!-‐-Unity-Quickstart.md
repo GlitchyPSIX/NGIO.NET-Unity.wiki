@@ -1,12 +1,24 @@
 # Quickstart
 
-Make sure you've set up TextMeshPro's assets first. You can do this by going to Window → TextMeshPro → Import TMP Essential Resources.
+# Introduction
+Welcome to **Newgrounds.IO .NET:Unity**! This is the Unity implementation of the Newgrounds.IO .NET C# library (which is in turn a library to access [Newgrounds.IO](https://newgrounds.io) in .NET environments) that allows you to use the full power of the Newgrounds.IO API within your Unity game.
+
+You can use this library to get information from the player, unlock medals, get and post from Newgrounds scoreboards for your game, cloud saves, you know, all of NG's fun game features!
+
+After completing this quickstart guide, you will have set up this library in a way that you can use it in your project with no major hikes, including an optional login modal and a fun Medal toast that will appear every time a player unlocks a Medal in your game.
+
+# Configuration
+Right after installing, go to Project Settings and look for the Newgrounds.IO settings tab. Input the information for your game project in there. Fill this information with the data from your Newgrounds Game Project settings (tab: API Tools).
+
+![NGIO.NET Settings](https://github.com/user-attachments/assets/6af3ecb5-73d2-49bd-9247-c43c8f6d798b)
+
+If you haven't done so already, set up TMP so you can use the NGIO.NET prefabs. You can do this by going to Window → TextMeshPro → Import TMP Essential Resources. It will also prompt you to do this if you use any prefab that has a text element
 
 ![TMP](https://github.com/user-attachments/assets/4249582f-edb2-48a7-a2a7-f183feec1ca9)
 
-Before doing anything else, right after install, go to Project Settings and look for the Newgrounds.IO settings tab. Input the information for your game project in there. After that, you're ready to use the NGIO Tank Engine script.
+After configuring this part, you'll now be ready to use the NGIO Tank Engine script.
 
-![NGIO.NET Settings](https://github.com/user-attachments/assets/6af3ecb5-73d2-49bd-9247-c43c8f6d798b)
+# Placing the Tank Engine
 
 Inside the package's folder (found in the Project Window, Packages folder) there's a Prefabs folder.
 
@@ -39,13 +51,99 @@ You can determine what happens when NGIO.NET is ready (used logged in or user sk
 ![image](https://github.com/user-attachments/assets/70af9cf6-9311-40a1-a12e-b7b4ab39e701)
 
 ## Manual setup
-At runtime, once you know everything is set up and the Engine is done setting up, you may initialize the Communicator by calling ``NGIONet.Engine.Comms.Initialize()`` from any script.
+At runtime, once you know everything is set up and the Engine is done setting up (after Awake), you may initialize the Communicator by calling ``NGIONet.Engine.Comms.Initialize()`` from any script, as well as starting the Heartbeat that will keep your session alive and update the session. So you'd do something like...
 
-Monitor the Communicator's status through ``NGIONet.Engine.Comms.ConnectionStatus``.
+```cs
+    private void Start() {
+        NGIONet.Engine.Comms.Initialize();
+        NGIONet.Engine.Comms.StartHeartbeat(); // This will make a heartbeat every 10 seconds by default.
+    }
+```
 
-You can have the player login by using ``NGIONet.Engine.Comms.LogIn()``. Monitor whether the login page is open using ``NGIONet.Engine.Comms.LoginPageOpen``. Normally within NG you do not have to call this unless the session is gone for any reason, because NG provides you with a fresh, usable session ID.
+After this, you may monitor the Communicator's status through ``NGIONet.Engine.Comms.ConnectionStatus`` to show the player what is happening. You will need to do this to know when NGIO.NET is ``Ready``. You can do so in an update loop, something like...
 
-If you're outside NG, you can make the player skip login and play as a guest by using ``NGIONet.Engine.Comms.SkipLogin()``.
+
+```cs
+    private void Update() {
+        
+        // Check if the game is running in a place you have allowed
+        if (!NGIONet.Engine.Comms.LegalHost) {
+            /* Looks like the game is not running legally! You may tell the player this in here, and have a button that calls
+               NGIONet.Engine.Comms.LoadURL(StandardLoaderType.OfficialUrl, true);
+            */
+           return;
+        }
+
+        // Check if the game is outdated
+        if (!NGIONet.Engine.Comms.IsLatestVersion) {
+            /* Looks like the game is not up to date! You may tell the player this in here, and have a button that calls
+               NGIONet.Engine.Comms.LoadURL(StandardLoaderType.OfficialUrl, true);
+            */
+           return;
+        }
+
+        // Check for when the login page is open
+        if (NGIONet.Engine.Comms.LoginPageOpen) {
+            /* The login page is open, which means that the user has opened the Passport link in another tab by clicking on a
+               Log In button. You should show some sort of "Logging in..." window.
+               
+               You should also provide a button to cancel login which calls NGIONet.Engine.Comms.CancelLogin() to close this window.
+               (CancelLogin sets LoginPageOpen to false.)
+            */
+        }
+        else {
+        switch (NGIONet.Engine.Comms.ConnectionStatus) {
+                case ConnectionStatus.CheckingLocalVersion:
+                    // The game is checking its version and host license. Show the player some sort of "please wait" message.
+                    break;
+                case ConnectionStatus.PreloadingItems:
+                    // The game is preloading medals, scoreboards, save slots, etc. Show the player some sort of "please wait" message.
+                    break;
+                case ConnectionStatus.LoginRequired:
+                    /* 
+                    This means NGIO.NET looked for a user session, but the player has not logged in (Usually outside of NG, or
+                    not logged in within NG.) or a saved Session ID had expired. 
+                    Put in here any code to be shown when the user is required to log in. 
+
+                    To log in the user when in this state, you must have a button that calls NGIONet.Engine.Comms.LogIn(); .
+                    Normally within NG you do not have to call this unless the session is gone for any reason, because NG provides you
+                    with a fresh, usable session ID.
+
+                    It's also a good idea to be courteous to the player, so you may have a sort of "No thanks" button that calls
+                    NGIONet.Engine.Comms.SkipLogin();
+                    */
+                    break;
+                case ConnectionStatus.LoginCancelled:
+                    // Put in here any code to be shown when the user cancels login. You could re-enable the Login buttons using this.
+                    break;
+                case ConnectionStatus.Ready:
+                    /* NGIO.NET has finished preloading, the user has logged in or has skipped login and is ready to go. */
+                    if (NGIONet.Engine.Comms.HasUser) { 
+                        /* User has logged in! Yes!
+                           You can now access all the user info through NGIONet.Engine.Comms.CurrentUser . */
+                    } 
+                    else { 
+                        // User did not log in, skipped. This means they don't want medals or something. Bummer.
+                        // NGIONet.Engine.Comms.CurrentUser will be null.
+                    } 
+                    // We're done, you can remove any "please wait" messages and start the game now!
+                    break;
+            }
+        }
+    }
+```
+You can also opt not to use the update loop and listen to the Connection Status Change event by subscribing to this Event:
+
+```cs
+NGIONet.Engine.Comms.ConnectionStatusChange
+```
+
+Or, if you only want to listen uniquely to the Ready Event:
+```cs
+NGIONet.Engine.Comms.Ready
+```
+
+Check out all possible values for ConnectionStatus in here: [ConnectionStatus Enum](https://github.com/GlitchyPSIX/NGIO.NET/wiki/newgroundsiodotnet.enums.connectionstatus)
 
 When the Communicator Status is Ready, you can begin your game.
 
