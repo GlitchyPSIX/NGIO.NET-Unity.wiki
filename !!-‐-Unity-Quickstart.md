@@ -86,7 +86,11 @@ After this, you may monitor the Communicator's status through ``NGIONet.Engine.C
         if (NGIONet.Engine.Comms.LoginPageOpen) {
             /* The login page is open, which means that the user has opened the Passport link in another tab by clicking on a
                Log In button. You should show some sort of "Logging in..." window.
-               
+
+               You should accelerate the Heartbeat here using something like:
+               NGIONet.Engine.Comms.SetHeartbeatSpeed(2);
+               which will make the game check for the session every 2 seconds.
+
                You should also provide a button to cancel login which calls NGIONet.Engine.Comms.CancelLogin() to close this window.
                (CancelLogin sets LoginPageOpen to false.)
             */
@@ -127,6 +131,8 @@ After this, you may monitor the Communicator's status through ``NGIONet.Engine.C
                         // NGIONet.Engine.Comms.CurrentUser will be null.
                     } 
                     // We're done, you can remove any "please wait" messages and start the game now!
+                    // Oh, do not forget to change the heartbeat speed using something like NGIONet.Engine.Comms.SetHeartbeatSpeed(10)
+                    // so you do not accidentally make more requests than you should.
                     break;
             }
         }
