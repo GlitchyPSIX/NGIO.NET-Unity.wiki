@@ -5,12 +5,12 @@ Welcome to **Newgrounds.IO .NET:Unity**! This is the Unity implementation of the
 
 You can use this library to get information from the player, unlock medals, get and post from Newgrounds scoreboards for your game, cloud saves, you know, all of NG's fun game features!
 
-After completing this quickstart guide, you will have set up this library in a way that you can use it in your project with no major hikes, including an optional login modal and a fun Medal toast that will appear every time a player unlocks a Medal in your game.
+After completing this quickstart guide, you will have set up this library in a way that you can use it in your project with no major hikes, including an optional login modal and a fun Medal toast that will appear every time a player unlocks a Medal in your game, complete with its sprites.
 
 # Configuration
 Right after installing, go to Project Settings and look for the Newgrounds.IO settings tab. Input the information for your game project in there. Fill this information with the data from your Newgrounds Game Project settings (tab: API Tools).
 
-![NGIO.NET Settings](https://github.com/user-attachments/assets/6af3ecb5-73d2-49bd-9247-c43c8f6d798b)
+![NGIO.NET Settings](https://github.com/user-attachments/assets/c20acaef-aa24-4ec9-8d1b-a061ee9b99b3)
 
 If you haven't done so already, set up TMP so you can use the NGIO.NET prefabs. You can do this by going to Window → TextMeshPro → Import TMP Essential Resources. It will also prompt you to do this if you use any prefab that has a text element
 
@@ -160,6 +160,37 @@ You can unpack the Medal toast/Login Modal prefab in the assets folder or the Ta
 The Medal script in the root GameObject is the important part for the modal, as it is the target of an event in the Tank Engine (fired when a medal is unlocked).
 
 For the Login modal, it uses different "screens" as GameObjects for each of the stages it can be in. You can see this when opening the Body part of the modal. The icon Sprite is also colorable; it's white but tinted yellow in the Inspector.
+
+## Adding Medal icons
+
+Medal Icons are controlled through what's called a Medal Sprite Collection. You create one the same way you'd create another asset, it's located under the Newgrounds tab.
+
+<img width="777" height="504" alt="image" src="https://github.com/user-attachments/assets/85ccc47e-64dd-44fd-b674-edcf2d833db8" />
+
+Create one and give it a name.
+
+Inside its properties, you will find options for it. The important ones are:
+
+- Fallback Sprite, for when a medal has no sprite assigned,
+- Medal Sprite Definitions, which is a list of Medal ID - Sprite pairs
+
+<img width="427" height="133" alt="image" src="https://github.com/user-attachments/assets/60eac7df-061f-4d0f-8b46-e93f5ed976ae" />
+
+By default, the Fallback Sprite is prefilled with an icon that comes from the package.
+
+To add a medal sprite, click the [ + ] button in the Medal Sprite Definition list to add a new Element.
+This Element will have inside two fields, one for the Medal ID (obtained from the Newgrounds API Tools Medals tab) and another for the associated sprite.
+
+<img width="425" height="114" alt="image" src="https://github.com/user-attachments/assets/dbd2171f-5252-4da1-b3a9-721b65684e32" />
+
+Add all your medals here, then go back to Settings and set the newly created Medal Sprite Collection in its respective field.
+
+<img width="590" height="273" alt="image" src="https://github.com/user-attachments/assets/65baac39-fc1a-48d3-b078-1295dd0c777d" />
+
+Once you do that, go check on the Medal Toast that comes with the Tank Engine (or any custom one you've created) and make sure that the Medal Collection that shows up is the one that you put in Settings. If not, click the button to manually synchronize it.
+
+<img width="1399" height="366" alt="image" src="https://github.com/user-attachments/assets/83f76a33-b78a-49f0-a495-b53b7b4e1588" />
+
 
 ## Begin using the library
 
