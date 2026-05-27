@@ -116,15 +116,18 @@ in case you don't want to execute some actions if there's no user logged in. Onl
 To unlock medals, you first get them:
 
 ```cs
-Medal medalToGet = NGIONet.Engine.Comms.GetMedal(medalID);
+Medal? medalToGet = NGIONet.Engine.Comms.GetMedal(medalID);
 ```
 
 where ``medalID`` is your Medal ID as shown in your Newgrounds Project settings (API Tools → Medals).
+This will return a nullable Medal, because it is possible for a medal to no longer exist. Check if it's null by comparing it to `null` first.
 
-After you get them, tell the Communicator to unlock it:
+After you get it, tell the Communicator to unlock it, doing something like:
 
 ```cs
-NGIONet.Engine.Comms.UnlockMedal(medalToGet, onMedalUnlocked)
+if (medalToGet != null) {
+    NGIONet.Engine.Comms.UnlockMedal(medalToGet.Value, onMedalUnlocked)
+}
 
 void onMedalUnlocked(Medal medal) {
     // Do anything you want with the Medal here that you haven't told the Tank Engine to do when a medal is collected
@@ -133,6 +136,21 @@ void onMedalUnlocked(Medal medal) {
 
 ```
 ``onMedalUnlocked`` is an optional callback function you can provide to execute something when getting the medal is successful. The function must accept a Medal as first argument.
+
+## Medal Sprites
+
+The Medal Toasts support using a Medal Sprite Collection to show Medal sprites. You'll have to fill those in manually because the sprites Newgrounds serves are in WebP format and as such they need to be converted before being used. Introducing a separate image conversion library so they can be used is a bit out of scope for this project. :P
+
+Create a Medal Sprite Collection from the Asset creation menu, under the Newgrounds submenu. After creation, add in the list the Medal ID - Sprite pairs, using the Medal IDs that come from the API Tools.
+
+<img width="425" height="114" alt="image" src="https://github.com/user-attachments/assets/5f7c5cb8-b510-4544-be77-71af65a5719c" />
+
+
+When the Medal Sprite Collection is finished, go to the NGIO.NET Settings and set the Medal Sprite Collection in its respective field. After this, go check on the Medal Toast components (either made by you or the premade prefabs) to make sure that the Medal Sprite Collection is synchronized.
+
+<img width="1399" height="366" alt="image" src="https://github.com/user-attachments/assets/81b3ce4b-283f-4d4c-afd5-4c0c2409309a" />
+
+If it isn't, you can click the button to manually sync.
 
 # Scoreboards
 
